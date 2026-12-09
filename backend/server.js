@@ -37,12 +37,12 @@ socket.on('connection', (ws)=>{
   ws.onerror = (error) => {
     console.error("WebSocket error:", error);
   };
-  ws.on('message', (message) => {
+  ws.on('message', async (message) => {
     let pMessage = JSON.parse(message)
     console.log('Received message ', pMessage);
     //Save to DB
-    conn.execute('INSERT INTO messages (user_id, time, message) VALUES (?, NOW(), ?)', [pMessage.user.uuid, message])
-
+    const result = await conn.execute('INSERT INTO messages (user_id, time, message) VALUES (?, NOW(), ?)', [pMessage.user.uuid, message])
+    console.log('Ssave msg', result);
     // Send the message back to the client
     socket.clients.forEach(client => {
       client.send(JSON.stringify({
