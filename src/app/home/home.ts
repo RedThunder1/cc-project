@@ -68,6 +68,7 @@ export class Home implements OnInit{
     }, 5000);
 
     this.websocket.onmessage = (event: MessageEvent) => {
+      console.log('Received MSG', event);
       let pMessage = JSON.parse(event.data);
       //This is where msgs from backend are handled. Types are attached to the msg to show its purpose.
       //message is for messages being sent to be added to pages
