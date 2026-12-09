@@ -1,5 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import {webSocket} from 'rxjs/webSocket';
 
 interface User {
   name: string,
@@ -89,6 +90,14 @@ export class Home implements OnInit{
   messageEnter(event: Event | undefined): void {
     event?.preventDefault()
     let keyevent = event as KeyboardEvent;
+
+    if (this.websocket.readyState !== 0) {
+      console.log('Not connected to backend! Please try again.');
+      this.errorPanel!!.style.opacity = '1';
+      this.errorPanel!!.innerText = 'Not connected to backend! Please try again.';
+      setTimeout(() => { this.errorPanel!!.style.opacity = '' }, 5000);
+      return;
+    }
 
     if (keyevent.key === 'Enter' || keyevent.keyCode === 13) {
       if (this.messageInput.value.length == 0) { return }

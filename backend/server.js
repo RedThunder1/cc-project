@@ -1,12 +1,27 @@
 const express = require('express')
 const cors = require('cors')
 const WebSocket = require('ws');
+const mysql = require('mysql2/promise');
+require('dotenv').config();
 const app = express()
 
 app.use(
   cors({origin: true}),
   express.json()
 )
+
+let conn;
+(async () => {
+  conn = await mysql.createConnection({
+    host: process.env.DB_HOST,
+    port: process.env.DB_PORT,
+    database: process.env.DB_NAME,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    ssl: { rejectUnauthorized: false, ca: require('fs').readFileSync('./global-bundle.pem') }
+  });
+})().catch(console.error);
+
 
 const socket = new WebSocket.Server({port: 8080})
 socket.on('connection', (ws)=>{
@@ -21,9 +36,8 @@ socket.on('connection', (ws)=>{
   };
   ws.on('message', (message) => {
     let pMessage = JSON.parse(message)
-    console.log('received message ', pMessage);
+    console.log('Received message ', pMessage);
     // Send the message back to the client
-    console.log(socket.clients)
     socket.clients.forEach(client => {
       client.send(JSON.stringify({
         type: 'message',
@@ -37,11 +51,11 @@ socket.on('connection', (ws)=>{
 })
 
 app.post('/login', (req, res) => {
-  console.log('login request')
+  console.log('Login Request')
 })
 
 app.post('/createaccount', (req, res) => {
-  console.log('create account request')
+  console.log('Create Account Request')
 
   //check account data if it exists
 

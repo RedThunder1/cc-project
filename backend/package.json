@@ -1,5 +1,5 @@
 {
-  "name": "relaybackend",
+  "name": "backend",
   "version": "1.0.0",
   "description": "",
   "main": "server.js",
@@ -11,7 +11,9 @@
   "license": "ISC",
   "dependencies": {
     "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
     "express": "^5.2.1",
+    "mysql2": "^3.26.4",
     "ws": "^8.19.0"
   }
 }
