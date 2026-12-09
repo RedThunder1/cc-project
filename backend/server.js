@@ -18,6 +18,9 @@ let conn;
     database: process.env.DB_NAME,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0,
     ssl: { rejectUnauthorized: false, ca: require('fs').readFileSync('./global-bundle.pem') }
   });
 })().catch(console.error);
