@@ -42,7 +42,7 @@ socket.on('connection', (ws)=>{
     console.log('Received message ', pMessage);
     //Save to DB
     const result = await conn.execute('INSERT INTO messages (user_id, time, message) VALUES (?, NOW(), ?)', [pMessage.user.uuid, message])
-    console.log('Ssave msg', result);
+    console.log('Save msg', result);
     // Send the message back to the client
     socket.clients.forEach(client => {
       client.send(JSON.stringify({
