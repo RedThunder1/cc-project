@@ -30,7 +30,6 @@ let conn;
 const socket = new WebSocket.Server({port: 8080})
 socket.on('connection', (ws)=>{
   console.log('Websocket Connected')
-  ws.send('asdasd')
 
   ws.on('close', ()=>{
     console.log('Websocket Closed')
@@ -42,7 +41,7 @@ socket.on('connection', (ws)=>{
     let pMessage = JSON.parse(message)
     console.log('Received message ', pMessage);
     //Save to DB
-    conn.query('INSERT INTO messages (user_id, time, message) VALUES (pMessage.user.uuid, NOW(), message)')
+    conn.execute('INSERT INTO messages (user_id, time, message) VALUES (?, NOW(), ?)', [pMessage.user.uuid, message])
 
     // Send the message back to the client
     socket.clients.forEach(client => {
