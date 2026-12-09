@@ -12,6 +12,7 @@ app.use(
 
 let conn;
 (async () => {
+  console.log('Connected to the server...', process.env.DB_HOST)
   conn = await mysql.createConnection({
     host: process.env.DB_HOST,
     port: process.env.DB_PORT,
