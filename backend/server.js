@@ -23,8 +23,9 @@ socket.on('connection', (ws)=>{
     let pMessage = JSON.parse(message)
     console.log('received message ', pMessage);
     // Send the message back to the client
-    socket.clients.forEach(() => {
-      ws.send(JSON.stringify({
+    console.log(socket.clients)
+    socket.clients.forEach(client => {
+      client.send(JSON.stringify({
         type: 'message',
         user: pMessage.user,
         time: pMessage.time,
