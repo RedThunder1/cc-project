@@ -1,8 +1,9 @@
+require('dotenv').config();
 const express = require('express')
 const cors = require('cors')
 const WebSocket = require('ws');
 const mysql = require('mysql2/promise');
-require('dotenv').config();
+
 const app = express()
 
 app.use(
@@ -12,7 +13,6 @@ app.use(
 
 let conn;
 (async () => {
-  console.log('Connected to the server...', process.env.DB_HOST)
   conn = await mysql.createConnection({
     host: process.env.DB_HOST,
     port: process.env.DB_PORT,
@@ -41,6 +41,9 @@ socket.on('connection', (ws)=>{
   ws.on('message', (message) => {
     let pMessage = JSON.parse(message)
     console.log('Received message ', pMessage);
+    //Save to DB
+    conn.query('INSERT INTO messages (user_id, time, message) VALUES (pMessage.user.uuid, NOW(), message)')
+
     // Send the message back to the client
     socket.clients.forEach(client => {
       client.send(JSON.stringify({
