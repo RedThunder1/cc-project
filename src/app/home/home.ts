@@ -52,7 +52,7 @@ export class Home implements OnInit{
       }
 
       if (this.websocket.readyState === 3 || this.websocket.readyState === undefined) {
-        this.websocket = new WebSocket('ws://localhost:8080');
+        this.websocket = new WebSocket('ws://0.0.0.0:8080');
         attempts++
         console.log('Websocket disconnected, Attempting reconnect!');
 
