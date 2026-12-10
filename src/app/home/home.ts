@@ -130,15 +130,15 @@ export class Home implements OnInit {
   }
 
   addMessage(pMessage: any): void {
-    console.log(pMessage);
     //Loads message from backend onto page. The users msgs are also only added when received from the backend.
     let prevUser: string | null = null;
     try {
       prevUser = this.pageMessages.children[0].getAttribute('data-user');
+      console.log(prevUser);
     } catch (e) {}
 
     let message: string
-    if (prevUser != null && prevUser == 'RedThunder117') {
+    if (prevUser != null && prevUser === pMessage.user) {
       message = "<div class='user_message shortened_msg' data-user=" + pMessage.user + " data-time=" + pMessage.time + "><div class=\"user_message_content\">" + pMessage.message + "</div><div class='shortened_msg_time'>" + pMessage.time + "</div></div>"
     } else {
       message = "<div class='user_message' data-user=" + pMessage.user + "><div class=\"user_message_img\"></div><div class=\"user_message_name\">" + pMessage.user + " <div class=\"user_message_time\">" + pMessage.time + "</div> </div><div class=\"user_message_content\">" + pMessage.message + "</div></div>"
