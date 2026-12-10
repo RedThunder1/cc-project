@@ -75,7 +75,7 @@ app.post('/login', async (req, res) => {
 })
 
 app.post('/createaccount', async (req, res) => {
-  console.log('Create Account Request', req.body)
+  console.log('Create Account Request', req.body.name, req.body.email, req.body.password)
 
   const result = await conn.execute('INSERT INTO users VALUES (?, ?, ?, ?)', [crypto.randomUUID(), req.body.name, req.body.email, req.body.password]);
   console.log(result)
