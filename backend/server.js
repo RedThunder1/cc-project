@@ -83,11 +83,11 @@ app.post('/login', async (req, res) => {
       res.status(200).send({uuid: user.uuid, name: user.name, email: user.email, password: user.password});
     }
     console.log('No Account Found');
-
+    res.status(400).send({message: 'No Account Found', error: 'not found'});
   } catch (error) {
     console.log('Error logging in!', error)
+    res.status(400).send({message: 'There was an error logging in!', error: 'error'});
   }
-
 })
 
 app.post('/createaccount', async (req, res) => {
