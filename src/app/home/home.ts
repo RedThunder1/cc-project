@@ -20,13 +20,20 @@ export class Home implements OnInit {
   router = inject(Router);
   userService = inject(UserService);
 
+  ip = import.meta.env.NG_APP_IP;
+
   async ngOnInit() {
+
+
+    console.log(import.meta.env)
+
+
     this.centerPage = <HTMLElement>document.getElementById('center_page');
     this.messageInput = <HTMLTextAreaElement>document.getElementById('message_input') as HTMLTextAreaElement;
     this.pageMessages = <HTMLElement>document.getElementById('center_page_messages');
     this.errorPanel = <HTMLElement>document.getElementById('error_message_panel');
 
-    this.websocket = new WebSocket('ws://3.92.75.109:8080');
+    this.websocket = new WebSocket(`ws://${this.ip}:8080`);
 
     if (this.userService.getUser() === undefined) {
       //Prompt account login/creation
@@ -45,7 +52,7 @@ export class Home implements OnInit {
       }
 
       if (this.websocket.readyState === 3 || this.websocket.readyState === undefined) {
-        this.websocket = new WebSocket('ws://3.92.75.109:8080');
+        this.websocket = new WebSocket(`ws://${this.ip}:8080`);
         attempts++;
         console.log('Websocket disconnected, Attempting reconnect!');
 
@@ -82,8 +89,6 @@ export class Home implements OnInit {
           console.log('Message Received, idk what to do with it');
       }
     }
-
-    const response = await fetch('http://localhost:3000/api');
   }
 
   messageBoxHeight(): void {

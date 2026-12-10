@@ -4,7 +4,6 @@ import express from 'express';
 import cors from 'cors';
 import { WebSocketServer } from 'ws';
 import fs from 'fs';
-import {catchError} from "rxjs";
 
 
 const app = express();

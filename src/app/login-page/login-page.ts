@@ -17,6 +17,8 @@ export class LoginPage implements OnInit {
   password!: HTMLInputElement;
   errorPanel!: HTMLElement;
 
+  ip = import.meta.env["NG_APP_IP"];
+
   ngOnInit() {
     this.identifier = <HTMLInputElement>document.getElementById('account_identifier')
     this.password = <HTMLInputElement>document.getElementById('account_password')
@@ -24,7 +26,7 @@ export class LoginPage implements OnInit {
   }
 
   submit() {
-    this.http.post('http://3.92.75.109:3000/login', {identifier: this.identifier.value, password: this.password.value}).subscribe({
+    this.http.post(`http://${this.ip}:3000/login`, {identifier: this.identifier.value, password: this.password.value}).subscribe({
       next: (data: any) => {
         this.userService.setUser(data.name, data.uuid, data.email, data.password);
         this.router.navigate(['/']);
