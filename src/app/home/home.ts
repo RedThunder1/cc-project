@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import {AfterViewInit, Component, inject, OnInit} from '@angular/core';
 import { Router } from '@angular/router';
 import {webSocket} from 'rxjs/webSocket';
 
@@ -16,7 +16,7 @@ interface User {
   templateUrl: './home.html',
 })
 
-export class Home implements OnInit{
+export class Home implements OnInit {
   centerPage!: HTMLElement;
   messageInput!: HTMLTextAreaElement;
   pageMessages!: HTMLElement;
@@ -84,8 +84,6 @@ export class Home implements OnInit{
           console.log('Message Received, idk what to do with it');
       }
     }
-
-    this.websocket.send(JSON.stringify({type: 'request'}));
   }
 
   messageBoxHeight(): void {
@@ -99,7 +97,6 @@ export class Home implements OnInit{
 
     if (keyevent.key === 'Enter' || keyevent.keyCode === 13) {
       if (this.messageInput.value.length == 0) { return }
-
       this.sendMessage('RedThunder117', this.messageInput.value.trim())
     }
     this.messageInput.value = '';

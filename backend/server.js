@@ -38,7 +38,7 @@ socket.on('connection', (ws)=>{
   };
   ws.on('message', async (message) => {
     let pMessage = JSON.parse(message)
-
+    console.log('Received message')
     switch (message.type) {
       case 'message':
         //Save to DB
