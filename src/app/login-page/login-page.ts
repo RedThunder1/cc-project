@@ -32,7 +32,7 @@ export class LoginPage implements OnInit {
       error: err => {
         console.log(err);
         this.errorPanel!!.style.opacity = '1';
-        this.errorPanel!!.innerText = 'There was an error loging in!';
+        this.errorPanel!!.innerText = err.error.message;
         setTimeout(() => { this.errorPanel!!.style.opacity = '' }, 5000);
       }
     });
