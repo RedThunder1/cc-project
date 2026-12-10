@@ -81,7 +81,7 @@ app.post('/login', async (req, res) => {
 
     //res.status(200).send({uuid: uuid, name: req.body.name, email: req.body.email, password: req.body.password});
   } catch (error) {
-    console.log('Error logging in!')
+    console.log('Error logging in!', error)
   }
 
 })
