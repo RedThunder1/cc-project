@@ -48,7 +48,7 @@ socket.on('connection', (ws)=>{
         socket.clients.forEach(client => {
           client.send(JSON.stringify({
             type: 'message',
-            user: pMessage.user,
+            user: pMessage.name,
             time: pMessage.time,
             message: pMessage.message,
           }));

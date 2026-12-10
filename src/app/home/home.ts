@@ -130,6 +130,7 @@ export class Home implements OnInit {
   }
 
   addMessage(pMessage: any): void {
+    console.log(pMessage);
     //Loads message from backend onto page. The users msgs are also only added when received from the backend.
     let prevUser: string | null = null;
     try {
