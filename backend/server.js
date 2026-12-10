@@ -56,7 +56,7 @@ socket.on('connection', (ws)=>{
         break;
       case 'request':
         console.log('Received data request')
-        const [rows] = await conn.execute('SELECT * FROM messages').
+        const [rows] = await conn.execute('SELECT * FROM messages')
         ws.send(JSON.stringify({
           type: 'request',
           data: rows
