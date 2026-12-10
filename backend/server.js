@@ -32,18 +32,18 @@ socket.on('connection', (ws)=>{
 
   ws.on('close', ()=>{
     console.log('Websocket Closed')
-  })
+  });
+
   ws.onerror = (error) => {
     console.error("WebSocket error:", error);
   };
+
   ws.on('message', async (message) => {
     let pMessage = JSON.parse(message)
-    console.log('Received message', pMessage.type)
     switch (pMessage.type) {
       case 'message':
         //Save to DB
         await conn.execute('INSERT INTO messages (name, user_id, time, message) VALUES (?, ?, NOW(), ?)', [pMessage.name, pMessage.uuid, message])
-        console.log('Received user message')
         // Send the message back to the client
         socket.clients.forEach(client => {
           client.send(JSON.stringify({
@@ -54,8 +54,8 @@ socket.on('connection', (ws)=>{
           }));
         });
         break;
+
       case 'request':
-        console.log('Received data request')
         const [results] = await conn.execute('SELECT * FROM messages')
         ws.send(JSON.stringify({
           type: 'request',
@@ -66,12 +66,16 @@ socket.on('connection', (ws)=>{
 
 })
 
+app.post('/', (req, res) => {
+  res.send('Connected!')
+});
+
 app.post('/login', (req, res) => {
-  console.log('Login Request')
+  console.log('Login Request', req.body)
 })
 
 app.post('/createaccount', (req, res) => {
-  console.log('Create Account Request')
+  console.log('Create Account Request', req.body)
 
   //check account data if it exists
 

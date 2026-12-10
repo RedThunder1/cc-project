@@ -26,7 +26,7 @@ export class Home implements OnInit {
 
   router = inject(Router);
 
-  ngOnInit() {
+  async ngOnInit() {
     this.centerPage = <HTMLElement>document.getElementById('center_page');
     this.messageInput = <HTMLTextAreaElement>document.getElementById('message_input') as HTMLTextAreaElement;
     this.pageMessages = <HTMLElement>document.getElementById('center_page_messages');
@@ -72,7 +72,6 @@ export class Home implements OnInit {
     }
 
     this.websocket.onmessage = (event: MessageEvent) => {
-      console.log('Received MSG', event);
       let pMessage = JSON.parse(event.data);
       //This is where msgs from backend are handled. Types are attached to the msg to show its purpose.
       //message is for messages being sent to be added to pages
@@ -82,12 +81,17 @@ export class Home implements OnInit {
           this.addMessage(pMessage);
           break;
         case 'request':
-          console.log('Received MSG', event.data);
+          pMessage.data.forEach((msg: any) => {
+            const message = JSON.parse(msg.message);
+            this.addMessage({user: msg.name, time: message.time, message: message.message});
+          });
           break;
         default:
           console.log('Message Received, idk what to do with it');
       }
     }
+
+    const response = await fetch('http://localhost:3000/api');
   }
 
   messageBoxHeight(): void {
