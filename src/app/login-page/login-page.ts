@@ -29,4 +29,8 @@ export class LoginPage implements OnInit {
     this.userService.setGuest();
     this.router.navigate(['/']);
   }
+
+  createAccount() {
+    this.router.navigate(['/createaccount']);
+  }
 }

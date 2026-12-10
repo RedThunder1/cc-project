@@ -5,7 +5,7 @@
     <input type="text" name="password" placeholder="Password" id="account_password"/>
     <input class="submit" type="submit" value="Login" (click)="submit()"/>
     <h2>Or</h2>
-    <div><button>Create Account</button><button (click)="loginGuest()">Continue as Guest</button></div>
+    <div><button (click)="createAccount()">Create Account</button><button (click)="loginGuest()">Continue as Guest</button></div>
   </div>
 </div>
 <div id="error_message_panel">Error message</div>

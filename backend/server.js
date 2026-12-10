@@ -72,6 +72,17 @@ app.post('/', (req, res) => {
 
 app.post('/login', async (req, res) => {
   console.log('Login Request', req.body)
+
+  try {
+    const result = await conn.execute('SELECT * FROM users WHERE name = ? AND password = ?', [req.identifier, req.password]);
+
+    console.log(result);
+
+    //res.status(200).send({uuid: uuid, name: req.body.name, email: req.body.email, password: req.body.password});
+  } catch (error) {
+
+  }
+
 })
 
 app.post('/createaccount', async (req, res) => {

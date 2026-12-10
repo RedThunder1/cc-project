@@ -27,6 +27,15 @@ export class CreateAccount implements OnInit {
   }
 
   submit() {
+    if (this.identifier.value === '' || this.email.value === '' || this.password.value === '') {
+      console.log('All fields must be filled out!');
+      this.errorPanel!!.style.opacity = '1';
+      this.errorPanel!!.innerText = 'All fields must be filled out!';
+      setTimeout(() => { this.errorPanel!!.style.opacity = '' }, 5000);
+      return;
+    }
+
+
     this.http.post('http://3.92.75.109:3000/createaccount', {name: this.identifier.value, email: this.email.value, password: this.password.value}).subscribe({
       next: (data: any) => {
         this.userService.setUser(data.name, data.uuid, data.email, data.password);
