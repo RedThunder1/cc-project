@@ -24,4 +24,8 @@ export class UserService {
     return this.user;
   }
 
+  logout() {
+    this.user = undefined;
+  }
+
 }

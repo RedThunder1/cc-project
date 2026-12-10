@@ -134,7 +134,6 @@ export class Home implements OnInit {
     let prevUser: string | null = null;
     try {
       prevUser = this.pageMessages.children[0].getAttribute('data-user');
-      console.log(prevUser);
     } catch (e) {}
 
     let message: string
@@ -145,5 +144,10 @@ export class Home implements OnInit {
     }
 
     this.pageMessages.innerHTML = message + this.pageMessages.innerHTML;
+  }
+
+  logout() {
+    this.userService.logout();
+    this.router.navigate(['/login']);
   }
 }

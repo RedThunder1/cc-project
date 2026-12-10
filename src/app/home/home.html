@@ -5,7 +5,8 @@
   </div>
 
   <div id="message_bar">
-    <textarea id="message_input" placeholder="Message" (keydown.enter)="messageEnter($event)"></textarea>
+    <div id="settings"><button (click)="logout()">Log Out</button></div>
+    <div><textarea id="message_input" placeholder="Message" (keydown.enter)="messageEnter($event)"></textarea></div>
   </div>
   <div id="error_message_panel">Error message</div>
 </main>

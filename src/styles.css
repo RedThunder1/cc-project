@@ -5,8 +5,6 @@
   --secondary: #0b0c10;
   --panels: #1A1D26;
   --panels_secondary: #2a2e3a;
-  --green_accent: #3DFF8E;
-  --orange_accent: #ff891a;
   --red_accent: #FF3221BA;
 }
 
@@ -31,81 +29,14 @@ body {
   transform: translate(-50%, -50%);
 }
 
-.list_node {
-  min-height: 50px;
-  max-height: 50px;
-  width: 100%;
-
-  display: grid;
-  grid-template-columns: 2fr;
-  grid-template-rows: 2fr;
-  transition: all 0.3s ease-in-out;
-}
-
-.list_node:hover {
-  background-color: #303f59;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.list_node_img {
-  background-color: var(--secondary);
-  width: 50px;
-  aspect-ratio: 1/1;
-
-  border-radius: 50%;
-  grid-area: 1 / 1 / 3 / 2;
-}
-
-.list_node_name {
-  position: relative;
-  right: 80px;
-  grid-area: 1 / 2 / 2 / 3;
-  line-height: 30px;
-  font-size: 14px;
-}
-
-.list_node_info {
-  position: relative;
-  right: 80px;
-  grid-area: 2 / 2 / 3 / 3;
-  line-height: 25px;
-  font-size: 12px;
-  font-style: italic;
-  color: rgba(255, 255, 255, 0.5);
-  overflow: scroll;
-}
-
-.list_channel_settings {
-
-}
-
-.list_channel_section:hover {
-  cursor: pointer;
-}
-
-.list_channel {
-  background-color: var(--primary);
-  border-radius: 5px;
-  height: 20px;
-  width: fit-content;
-  padding: 0 5px 0 5px;
-  overflow: scroll;
-  margin-left: 10px;
-  transition: all ease 0.3s;
-}
-
-.list_channel:hover {
-  cursor: pointer;
-  background-color: var(--primary_accent);
-}
-
 .user_message {
   display: grid;
-  grid-template-columns: 2fr;
-  grid-template-rows: 2fr;
-  width: fit-content;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  width: 90%;
   white-space: pre-wrap;
+  overflow-wrap: break-word;
+  height: auto;
 }
 
 .shortened_msg {
@@ -113,6 +44,7 @@ body {
   margin: 0 0 0 45px;
   display: flex;
   flex-direction: row;
+  line-height: 1.2;
 }
 
 .user_message_img {
@@ -140,12 +72,17 @@ body {
   grid-column: 2;
   grid-row: 2;
   font-size: 14px;
+  width: fit-content;
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
 }
 
 .shortened_msg_time {
   opacity: 0;
   font-size: 14px;
   margin-left: 5px;
+  min-width: 200px;
 }
 
 .user_message_content:hover + .shortened_msg_time {
@@ -155,67 +92,6 @@ body {
 .user_message_time {
   padding-left: 10px;
   opacity: 50%;
-}
-
-.account_form_input {
-  height: 40px;
-  background-color: var(--panels);
-  border-radius: 10px;
-  border: 2px solid var(--panels_secondary);
-  outline: 0 solid var(--primary_accent);
-  transition: all ease-in-out 0.2s;
-}
-
-#account_panel_login {
-  width: 50%;
-  height: 100%;
-  background: var(--panels_secondary);
-  border-radius: 10px;
-  padding: 10px;
-  box-sizing: border-box;
-}
-
-#account_panel_login > h2 {
-  text-align: center;
-}
-
-#account_panel_login > form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.account_form_input:focus {
-  outline: 2px solid var(--primary_accent);
-}
-
-#account_form_submit {
-  height: 40px;
-  background-color: var(--panels);
-  border-radius: 10px;
-  border: none;
-  transition: all ease-in-out 0.2s;
-  outline: 0 solid var(--primary_accent);
-  font-size: 18px;
-}
-
-.account_form_submit:hover {
-  outline: 2px solid var(--primary_accent);
-}
-
-.account_create_button {
-  height: 40px;
-  line-height: 40px;
-  width: 140px;
-  text-align: center;
-  background-color: var(--panels);
-  margin: 10px auto 0 auto;
-  border-radius: 10px;
-  outline: 0 solid var(--primary_accent);
-}
-
-.account_create_button:hover {
-  outline: 2px solid var(--primary_accent);
 }
 
 #error_message_panel {
@@ -233,13 +109,4 @@ body {
   z-index: 5;
   transition: all ease-in-out 0.3s;
   opacity: 0;
-}
-
-#user_list {
-  position: relative;
-  top: 40px;
-  height: calc(100% - 40px);
-  list-style: none;
-  padding: 0;
-  margin: 0;
 }
