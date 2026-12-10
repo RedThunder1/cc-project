@@ -99,6 +99,7 @@ app.post('/createaccount', async (req, res) => {
     res.status(200).send({uuid: uuid, name: req.body.name, email: req.body.email, password: req.body.password});
   } catch (error) {
     if (error.sqlState === '2300') {
+      console.log('Username already exists!');
       res.status(400).send({message: 'Username already exists', error: 'username'})
     }
   }
