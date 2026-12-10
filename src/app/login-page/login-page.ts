@@ -1,5 +1,7 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
+import {UserService} from '../utils/user.service';
+import {Router} from '@angular/router';
 
 @Component({
   imports: [],
@@ -9,7 +11,8 @@ import {HttpClient} from '@angular/common/http';
 })
 export class LoginPage implements OnInit {
   http = inject(HttpClient);
-
+  userService = inject(UserService);
+  router = inject(Router);
   identifier!: HTMLInputElement;
   password!: HTMLInputElement;
 
@@ -19,6 +22,11 @@ export class LoginPage implements OnInit {
   }
 
   submit() {
-    this.http.post('http://3.92.75.109:3000/login', {identifier: this.identifier, password: this.password}).subscribe(data => console.log(data));
+    this.http.post('http://3.92.75.109:3000/login', {identifier: this.identifier.value, password: this.password.value}).subscribe(data => console.log(data));
+  }
+
+  loginGuest() {
+    this.userService.setGuest();
+    this.router.navigate(['/']);
   }
 }

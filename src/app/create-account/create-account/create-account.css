@@ -1,0 +1,48 @@
+.content {
+  display: flex;
+  align-items: center;
+  height: 100vh;
+}
+
+.login-panel {
+  width: 1000px;
+  background: var(--panels);
+  border-radius: 15px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 20px;
+}
+
+input {
+  background: var(--panels_secondary);
+  width: 80%;
+  height: 40px;
+  outline: none;
+  border-radius: 15px;
+  border: none;
+}
+
+button {
+  background: var(--panels_secondary);
+  height: 40px;
+  outline: none;
+  border-radius: 15px;
+  border: none;
+  padding: 0 10px 0 10px;
+  margin: 5px;
+}
+
+button:hover {
+  opacity: 0.7;
+}
+
+.submit {
+  background: var(--primary_accent);
+}
+
+.submit:hover {
+  opacity: 0.7;
+}

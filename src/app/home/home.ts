@@ -1,13 +1,7 @@
 import {AfterViewInit, Component, inject, OnInit} from '@angular/core';
 import { Router } from '@angular/router';
 import {webSocket} from 'rxjs/webSocket';
-
-interface User {
-  name: string,
-  uuid: string,
-  email: string,
-  password: string,
-}
+import {User, UserService} from '../utils/user.service';
 
 @Component({
   imports: [],
@@ -22,9 +16,9 @@ export class Home implements OnInit {
   pageMessages!: HTMLElement;
   errorPanel!: HTMLElement;
   websocket!: WebSocket;
-  testUser!: User;
 
   router = inject(Router);
+  userService = inject(UserService);
 
   async ngOnInit() {
     this.centerPage = <HTMLElement>document.getElementById('center_page');
@@ -34,13 +28,11 @@ export class Home implements OnInit {
 
     this.websocket = new WebSocket('ws://3.92.75.109:8080');
 
-    if (localStorage.getItem('login') === undefined) {
+    if (this.userService.getUser() === undefined) {
       //Prompt account login/creation
-      this.router.navigate(['account'])
+      this.router.navigate(['login'])
 
     }
-
-    this.testUser = {name: 'RedThunder', uuid: 'testuuid', email: 'email', password :'pass'}
 
     let attempts = 0
     let reconnected = false;
@@ -118,10 +110,14 @@ export class Home implements OnInit {
 
     //Send msg to server
     try {
+      const user = this.userService.getUser();
+
+      if (!user) return;
+
       this.websocket.send(JSON.stringify({
         type: 'message',
-        name: this.testUser.name,
-        uuid: this.testUser.uuid,
+        name: user.name,
+        uuid: user.uuid,
         time: time,
         message: content,
       }));

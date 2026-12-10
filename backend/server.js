@@ -23,7 +23,7 @@ const conn = await mysql.createConnection({
     connectionLimit: 10,
     queueLimit: 0,
     ssl: { rejectUnauthorized: false, ca: fs.readFileSync('./global-bundle.pem') }
-  });
+});
 
 
 const socket = new WebSocketServer({port: 8080});
@@ -70,17 +70,15 @@ app.post('/', (req, res) => {
   res.send('Connected!')
 });
 
-app.post('/login', (req, res) => {
+app.post('/login', async (req, res) => {
   console.log('Login Request', req.body)
 })
 
-app.post('/createaccount', (req, res) => {
+app.post('/createaccount', async (req, res) => {
   console.log('Create Account Request', req.body)
 
-  //check account data if it exists
-
-  //store data
-
+  const result = await conn.execute('INSERT INTO users VALUES (?, ?, ?, ?)', [crypto.randomUUID(), req.body.name, req.body.email, req.body.password]);
+  console.log(result)
   //respond if successful or not
   res.status(200).send({message: 'Request successful'})
 

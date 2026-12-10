@@ -1,10 +1,12 @@
 <div class="content">
   <div class="login-panel">
     <h1>Login</h1>
-    <input type="text" name="username" placeholder="Username" #account_identifier/>
-    <input type="text" name="password" placeholder="Password" #account_password/>
+    <input type="text" name="username" placeholder="Username" id="account_identifier"/>
+    <input type="text" name="password" placeholder="Password" id="account_password"/>
     <input class="submit" type="submit" value="Login" (click)="submit()"/>
     <h2>Or</h2>
-    <div><button>Create Account</button><button>Continue as Guest</button></div>
+    <div><button>Create Account</button><button (click)="loginGuest()">Continue as Guest</button></div>
   </div>
 </div>
+<div id="error_message_panel">Error message</div>
+
