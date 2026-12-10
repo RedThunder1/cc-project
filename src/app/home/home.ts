@@ -84,6 +84,8 @@ export class Home implements OnInit{
           console.log('Message Received, idk what to do with it');
       }
     }
+
+    this.websocket.send(JSON.stringify({type: 'request'}));
   }
 
   messageBoxHeight(): void {
