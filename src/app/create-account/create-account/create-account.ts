@@ -21,7 +21,7 @@ export class CreateAccount implements OnInit {
   }
 
   submit() {
-    this.http.post('http://3.92.75.109:3000/login', {identifier: this.identifier.value, email: this.email.value, password: this.password.value}).subscribe(data => console.log(data));
+    this.http.post('http://3.92.75.109:3000/createaccount', {name: this.identifier.value, email: this.email.value, password: this.password.value}).subscribe(data => console.log(data));
   }
 
 }
