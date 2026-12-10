@@ -4,6 +4,7 @@ import express from 'express';
 import cors from 'cors';
 import { WebSocketServer } from 'ws';
 import fs from 'fs';
+import {catchError} from "rxjs";
 
 
 const app = express();
@@ -80,7 +81,7 @@ app.post('/login', async (req, res) => {
 
     //res.status(200).send({uuid: uuid, name: req.body.name, email: req.body.email, password: req.body.password});
   } catch (error) {
-
+    console.log('Error logging in!')
   }
 
 })
