@@ -75,11 +75,15 @@ app.post('/login', async (req, res) => {
   console.log('Login Request')
 
   try {
-    const result = await conn.execute('SELECT * FROM users WHERE name = ? AND password = ?', [req.body.identifier, req.body.password]);
+    const [rows] = await conn.execute('SELECT * FROM users WHERE name = ? AND password = ?', [req.body.identifier, req.body.password]);
 
-    console.log(result);
+    if (rows.length > 0) {
+      console.log('Logging in!', rows[0]);
+      const user = rows[0];
+      res.status(200).send({uuid: user.uuid, name: user.name, email: user.email, password: user.password});
+    }
+    console.log('No Account Found');
 
-    //res.status(200).send({uuid: uuid, name: req.body.name, email: req.body.email, password: req.body.password});
   } catch (error) {
     console.log('Error logging in!', error)
   }
