@@ -81,6 +81,7 @@ app.post('/login', async (req, res) => {
       console.log('Logging in!', rows[0]);
       const user = rows[0];
       res.status(200).send({uuid: user.uuid, name: user.name, email: user.email, password: user.password});
+      return;
     }
     console.log('No Account Found');
     res.status(400).send({message: 'No Account Found', error: 'not found'});
