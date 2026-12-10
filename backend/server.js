@@ -104,7 +104,7 @@ app.post('/createaccount', async (req, res) => {
       res.status(400).send({message: 'Username already exists', error: 'username'})
       return;
     }
-    console.log('Error!');
+    console.log('Error!', error);
     res.status(400).send({message: 'Error creating account', error: 'error'})
   }
 })
