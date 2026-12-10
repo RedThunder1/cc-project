@@ -57,10 +57,10 @@ socket.on('connection', (ws)=>{
       case 'request':
         console.log('Received data request')
         const data = await conn.execute('SELECT * FROM messages')
-        ws.send({
+        ws.send(JSON.stringify({
           type: 'request',
           data: data
-        });
+        }));
     }
   });
 

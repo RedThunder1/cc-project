@@ -67,6 +67,10 @@ export class Home implements OnInit {
       }
     }, 5000);
 
+    this.websocket.onopen = () => {
+      this.websocket.send(JSON.stringify({type: 'request'}));
+    }
+
     this.websocket.onmessage = (event: MessageEvent) => {
       console.log('Received MSG', event);
       let pMessage = JSON.parse(event.data);
