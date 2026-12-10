@@ -38,20 +38,29 @@ socket.on('connection', (ws)=>{
   };
   ws.on('message', async (message) => {
     let pMessage = JSON.parse(message)
-    console.log('Received message ', pMessage);
-    console.log(message.user, message)
-    //Save to DB
-    const result = await conn.execute('INSERT INTO messages (user_id, time, message) VALUES (?, NOW(), ?)', [pMessage.user, message])
-    console.log('Save msg', result);
-    // Send the message back to the client
-    socket.clients.forEach(client => {
-      client.send(JSON.stringify({
-        type: 'message',
-        user: pMessage.user,
-        time: pMessage.time,
-        message: pMessage.message,
-      }));
-    })
+
+    switch (message.type) {
+      case 'message':
+        //Save to DB
+        await conn.execute('INSERT INTO messages (name, user_id, time, message) VALUES (?, NOW(), ?)', [pMessage.name, pMessage.uuid, message])
+
+        // Send the message back to the client
+        socket.clients.forEach(client => {
+          client.send(JSON.stringify({
+            type: 'message',
+            user: pMessage.user,
+            time: pMessage.time,
+            message: pMessage.message,
+          }));
+        });
+        break;
+      case 'request':
+        const data = await conn.execute('SELECT * FROM messages')
+        ws.send({
+          type: 'request',
+          data: data
+        });
+    }
   });
 
 })

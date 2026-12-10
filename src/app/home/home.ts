@@ -77,6 +77,9 @@ export class Home implements OnInit{
         case 'message':
           this.addMessage(pMessage);
           break;
+        case 'request':
+          console.log('Received MSG', event.data);
+          break;
         default:
           console.log('Message Received, idk what to do with it');
       }
@@ -109,7 +112,9 @@ export class Home implements OnInit{
     //Send msg to server
     try {
       this.websocket.send(JSON.stringify({
-        user: this.testUser.uuid,
+        type: 'message',
+        name: this.testUser.name,
+        uuid: this.testUser.uuid,
         time: time,
         message: content,
       }));
