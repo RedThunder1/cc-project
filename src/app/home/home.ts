@@ -32,7 +32,7 @@ export class Home implements OnInit{
     this.pageMessages = <HTMLElement>document.getElementById('center_page_messages');
     this.errorPanel = <HTMLElement>document.getElementById('error_message_panel');
 
-    this.websocket = new WebSocket('ws://localhost:8080');
+    this.websocket = new WebSocket('ws://3.92.75.109:8080');
 
     if (localStorage.getItem('login') === undefined) {
       //Prompt account login/creation
