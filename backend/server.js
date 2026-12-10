@@ -96,6 +96,7 @@ app.post('/createaccount', async (req, res) => {
   try {
     const uuid = crypto.randomUUID();
     await conn.execute('INSERT INTO users VALUES (?, ?, ?, ?)', [uuid, req.body.name, req.body.email, req.body.password]);
+    console.log('Account created!', uuid, req.body.name, req.body.email, req.body.password);
     res.status(200).send({uuid: uuid, name: req.body.name, email: req.body.email, password: req.body.password});
   } catch (error) {
     if (error.sqlState === '2300') {
@@ -103,9 +104,6 @@ app.post('/createaccount', async (req, res) => {
       res.status(400).send({message: 'Username already exists', error: 'username'})
     }
   }
-
-  //respond if successful or not
-  res.status(200).send({message: 'Request successful'})
 })
 
 app.listen(3000, () => {
