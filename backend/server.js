@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import mysql from 'mysql2';
+import mysql from 'mysql2/promise';
 import express from 'express';
 import cors from 'cors';
 import { WebSocketServer } from 'ws';
@@ -56,10 +56,10 @@ socket.on('connection', (ws)=>{
         break;
       case 'request':
         console.log('Received data request')
-        const [rows] = await conn.execute('SELECT * FROM messages')
+        const [results] = await conn.execute('SELECT * FROM messages')
         ws.send(JSON.stringify({
           type: 'request',
-          data: rows
+          data: results
         }));
     }
   });
