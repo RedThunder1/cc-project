@@ -72,7 +72,7 @@ app.post('/', (req, res) => {
 });
 
 app.post('/login', async (req, res) => {
-  console.log('Login Request', req.body)
+  console.log('Login Request', req.body, req.identifier, req.password)
 
   try {
     const result = await conn.execute('SELECT * FROM users WHERE name = ? AND password = ?', [req.identifier, req.password]);
