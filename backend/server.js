@@ -1,19 +1,19 @@
-require('dotenv').config();
-const express = require('express')
-const cors = require('cors')
-const WebSocket = require('ws');
-const mysql = require('mysql2/promise');
+import 'dotenv/config';
+import mysql from 'mysql2';
+import express from 'express';
+import cors from 'cors';
+import { WebSocketServer } from 'ws';
+import fs from 'fs';
 
-const app = express()
+
+const app = express();
 
 app.use(
   cors({origin: true}),
   express.json()
 )
 
-let conn;
-(async () => {
-  conn = await mysql.createConnection({
+const conn = await mysql.createConnection({
     host: process.env.DB_HOST,
     port: process.env.DB_PORT,
     database: process.env.DB_NAME,
@@ -22,12 +22,11 @@ let conn;
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0,
-    ssl: { rejectUnauthorized: false, ca: require('fs').readFileSync('./global-bundle.pem') }
+    ssl: { rejectUnauthorized: false, ca: fs.readFileSync('./global-bundle.pem') }
   });
-})().catch(console.error);
 
 
-const socket = new WebSocket.Server({port: 8080})
+const socket = new WebSocketServer({port: 8080});
 socket.on('connection', (ws)=>{
   console.log('Websocket Connected')
 
@@ -40,8 +39,9 @@ socket.on('connection', (ws)=>{
   ws.on('message', async (message) => {
     let pMessage = JSON.parse(message)
     console.log('Received message ', pMessage);
+    console.log(message.user, message)
     //Save to DB
-    const result = await conn.execute('INSERT INTO messages (user_id, time, message) VALUES (?, NOW(), ?)', [pMessage.user.uuid, message])
+    const result = await conn.execute('INSERT INTO messages (user_id, time, message) VALUES (?, NOW(), ?)', [pMessage.user, message])
     console.log('Save msg', result);
     // Send the message back to the client
     socket.clients.forEach(client => {
